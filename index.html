@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wiksta - Venue Operating Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#4f378a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#ece6ee",
+                        "inverse-surface": "#322f35",
+                        "surface-container-highest": "#e6e0e9",
+                        "secondary-fixed": "#e9ddff",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "on-tertiary-fixed": "#241a00",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "surface-tint": "#6750a4",
+                        "primary-fixed": "#e9ddff",
+                        "on-tertiary-container": "#503d00",
+                        "on-secondary-fixed": "#1f1635",
+                        "surface-dim": "#ded8e0",
+                        "tertiary": "#765b00",
+                        "on-secondary-container": "#645a7d",
+                        "on-primary-fixed": "#22005d",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f5eff7",
+                        "surface-variant": "#e6e0e9",
+                        "surface-bright": "#fdf7ff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#cfbcff",
+                        "surface": "#fdf7ff",
+                        "secondary": "#63597c",
+                        "primary": "#4f378a",
+                        "on-primary-container": "#e0d2ff",
+                        "surface-container-low": "#f8f2fa",
+                        "secondary-container": "#e1d4fd",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#cfbcff",
+                        "outline-variant": "#cbc4d2",
+                        "tertiary-fixed": "#ffdf93",
+                        "on-error-container": "#93000a",
+                        "background": "#fdf7ff",
+                        "tertiary-container": "#c9a74d",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "outline": "#7a7582",
+                        "on-surface-variant": "#494551",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "surface-container": "#f2ecf4",
+                        "on-background": "#1d1b20",
+                        "on-surface": "#1d1b20",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#6750a4",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-desktop": "40px",
+                        "section-gap": "80px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-main": ["Hanken Grotesk"],
+                        "status-sm": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "body-main": ["16px", { "lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "status-sm": ["13px", { "lineHeight": "1", "letterSpacing": "0", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(0,0,0,0.04);
+            box-shadow: 0 4px 24px -1px rgba(0,0,0,0.05);
+        }
+        .hero-glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 32px -1px rgba(0,0,0,0.2);
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px rgba(79, 55, 138, 0.15);
+        }
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #cfbcff, #ffdf93);
+        }
+        .network-bg {
+            background-color: #fdf7ff;
+            background-image: radial-gradient(#cbc4d2 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .hero-bg {
+            position: relative;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 50%, rgba(15, 23, 42, 0.3) 100%);
+            z-index: 1;
+        }
+        .pulse-dot {
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .field-lines {
+            background-image: 
+                linear-gradient(to bottom, transparent 49%, rgba(255,255,255,0.2) 49%, rgba(255,255,255,0.2) 51%, transparent 51%),
+                linear-gradient(to right, transparent 49%, rgba(255,255,255,0.2) 49%, rgba(255,255,255,0.2) 51%, transparent 51%);
+            background-size: 100% 100%, 100% 100%;
+        }
+        .stadium-arc {
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-main antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- SECTION 1: HEADER + HERO -->
+<header class="bg-surface/70 dark:bg-surface/70 backdrop-blur-xl docked full-width top-0 sticky border-b border-on-surface/5 shadow-sm fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto glass-panel">
+<div class="font-display-lg text-headline-md tracking-tighter text-on-surface dark:text-inverse-on-surface">Wiksta</div>
+<nav class="hidden md:flex items-center gap-gutter"><a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary font-body-main text-body-main pb-1" href="#">Product</a>
+<a class="text-on-surface-variant dark:text-outline font-body-main text-body-main hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 pb-1" href="#">Solutions</a>
+<a class="text-on-surface-variant dark:text-outline font-body-main text-body-main hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 pb-1" href="#">Pricing</a></nav>
+<button class="bg-gradient-to-r from-primary to-[#8A4F7D] text-on-primary px-6 py-2.5 rounded-full font-label-caps hover:-translate-y-0.5 transition-transform shadow-sm">Start free</button>
+</header>
+<section class="relative min-h-[921px] flex items-center pt-24 overflow-hidden bg-slate-900">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0 hero-bg">
+<img class="w-full h-full object-cover" data-alt="A cinematic wide shot of a modern sports stadium and concert venue at night. Bright, dramatic floodlights cut through a subtle mist, illuminating a pristine green turf field in the foreground while a massive, energetic crowd is visible in the background under vibrant violet and pink stage lighting. The aesthetic is high-end, dynamic, and professional, blending sports action with live entertainment energy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAKp6ng7kKbAQo9aUkpYAA1dvVqML88oyOj_LeJoAy8xF7jqc6VDLHqIaowowGMsRu9xCbUQm3xO0nkqTx9Fl_z-JTN_hgp05jZ4H9C44zW_WEJN1VyWHSwAfkqBUNZVWw6fhyQOKTm2ZxtPVuIH4sZ7uxf2BXeBmFPeGarI0OuGWI4-0-An6AtkxdA7arZu3ozbGdwQo8NWvZznE1qnXK9JbVgoMcOcdVvm1STRZ48h8J5rB1ussnHGCsctVzPh42mYB3M6FTQTJp"/>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-section-gap items-center">
+<!-- Left Overlay Panel -->
+<div class="lg:col-span-6 hero-glass p-8 md:p-12 rounded-2xl border border-white/10">
+<span class="font-label-caps text-primary-fixed-dim tracking-widest uppercase mb-4 block font-bold">VENUE OPERATING PLATFORM POWERED BY AI AGENTS</span>
+<h1 class="font-display-lg text-display-lg text-white mb-6">
+                    Your venue.<br/>
+                    Your customers.<br/>
+<span class="gradient-text">Your AI team.</span>
+</h1>
+<p class="font-body-main text-body-main text-slate-300 mb-8 max-w-xl text-lg">
+                    Launch your own branded booking and ticketing platform. Wiksta's AI agents monitor sales, recover empty slots, chase payments, support customers, and send owner-ready updates on WhatsApp — so your venue acts before revenue is lost.
+                </p>
+<div class="flex flex-wrap items-center gap-4 mb-10">
+<button class="bg-gradient-to-r from-primary to-[#8A4F7D] text-on-primary px-8 py-4 rounded-full font-label-caps hover:-translate-y-0.5 transition-transform shadow-lg shadow-primary/20 ai-glow border border-white/20">Start free</button>
+<button class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-label-caps hover:-translate-y-0.5 hover:bg-white/15 transition-all flex items-center gap-2">
+                        Watch agents in action
+                        <span class="bg-white/20 text-white px-2 py-1 rounded-full text-[10px] tracking-wider">/wiksta/demo</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-white/5 border border-white/10 text-slate-300 px-3 py-1.5 rounded-lg text-[11px] font-label-caps tracking-wider">BRANDED WEB &amp; MOBILE</span>
+<span class="bg-white/5 border border-white/10 text-slate-300 px-3 py-1.5 rounded-lg text-[11px] font-label-caps tracking-wider">WHATSAPP-FIRST OPERATIONS</span>
+<span class="bg-white/5 border border-white/10 text-slate-300 px-3 py-1.5 rounded-lg text-[11px] font-label-caps tracking-wider">HUMAN APPROVALS</span>
+<span class="bg-white/5 border border-white/10 text-slate-300 px-3 py-1.5 rounded-lg text-[11px] font-label-caps tracking-wider">LIVE P&amp;L</span>
+<span class="bg-white/5 border border-white/10 text-slate-300 px-3 py-1.5 rounded-lg text-[11px] font-label-caps tracking-wider">BUILT FOR VENUES</span>
+</div>
+</div>
+<!-- Right Product Proof Cluster -->
+<div class="lg:col-span-6 relative h-[600px] hidden lg:block">
+<!-- Connecting Lines SVG -->
+<svg class="absolute inset-0 w-full h-full z-0" style="opacity: 0.3;">
+<path d="M 100 150 Q 200 150 250 250 T 400 350" fill="none" stroke="#cfbcff" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path d="M 300 100 Q 400 200 350 400" fill="none" stroke="#10B981" stroke-dasharray="4 4" stroke-width="1.5"></path>
+</svg>
+<!-- Dashboard-shaped Live P&L mockup -->
+<div class="absolute top-10 left-0 w-[420px] bg-surface/95 backdrop-blur-xl p-6 rounded-2xl hover:-translate-y-2 transition-transform duration-300 z-10 ai-glow shadow-2xl border border-white/60">
+<div class="absolute -top-4 left-6 bg-surface-container-highest px-3 py-1.5 rounded-full text-[11px] font-label-caps text-on-surface-variant uppercase shadow-md border border-outline-variant/30 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] pulse-dot"></span>
+    Owner-ready finance brief
+</div>
+<div class="flex justify-between items-center mb-6 border-b border-outline-variant/30 pb-4">
+<span class="font-headline-md text-on-surface text-xl">Live P&amp;L</span>
+<div class="bg-[#10B981]/15 text-[#10B981] text-sm px-3 py-1 rounded-full font-bold border border-[#10B981]/30">+12% Margin</div>
+</div>
+<div class="space-y-6">
+<div class="flex flex-col">
+<span class="text-sm font-label-caps text-outline uppercase tracking-wider mb-1">Revenue Today</span>
+<span class="text-4xl font-display-lg font-bold text-on-surface">$4,250</span>
+</div>
+<!-- Bar Chart -->
+<div class="h-24 w-full flex items-end gap-3 px-1">
+<div class="w-full bg-outline-variant/30 rounded-t-md h-[30%]"></div>
+<div class="w-full bg-outline-variant/50 rounded-t-md h-[45%]"></div>
+<div class="w-full bg-primary/40 rounded-t-md h-[60%] hover:bg-primary/60 transition-colors"></div>
+<div class="w-full bg-primary/70 rounded-t-md h-[80%] hover:bg-primary/90 transition-colors"></div>
+<div class="w-full bg-[#10B981] rounded-t-md h-[100%] shadow-[0_0_15px_rgba(16,185,129,0.5)] relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-lowest border border-outline-variant/30 text-on-surface text-[10px] px-2.5 py-1.5 rounded shadow-lg font-bold z-10 whitespace-nowrap">Now</div>
+</div>
+</div>
+<div class="flex justify-between items-center bg-error-container p-4 rounded-xl border border-error/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-lg">warning</span>
+<span class="text-sm font-semibold text-on-error-container">Pending payments (2)</span>
+</div>
+<span class="text-base font-bold text-error">$340</span>
+</div>
+</div>
+</div>
+<!-- Phone-shaped WhatsApp mockup -->
+<div class="absolute top-48 right-0 w-[300px] bg-surface-container-lowest rounded-[2.5rem] border-[8px] border-surface-variant shadow-2xl p-5 hover:-translate-y-2 transition-transform duration-300 z-20">
+<div class="absolute -top-5 right-6 bg-surface-container-highest px-3 py-1.5 rounded-full text-[11px] font-label-caps text-on-surface-variant uppercase shadow-md border border-outline-variant/30 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#25D366] pulse-dot"></span>
+    WhatsApp-first operations
+</div>
+<div class="w-16 h-1.5 bg-outline-variant/50 rounded-full mx-auto mb-4"></div>
+<div class="flex items-center gap-3 mb-5 pb-3 border-b border-outline-variant/20">
+<div class="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-white text-lg">chat</span>
+</div>
+<div>
+<span class="font-headline-md text-on-surface text-base block">Owner brief</span>
+<span class="text-xs text-[#25D366] font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#25D366] inline-block"></span> Online</span>
+</div>
+</div>
+<div class="space-y-4 mb-5 bg-[#EFEAE2] -mx-5 px-5 py-5 h-[220px] overflow-hidden relative border-y border-outline-variant/10">
+<div class="bg-surface-container-lowest rounded-2xl rounded-tl-sm p-3.5 max-w-[90%] shadow-sm self-start relative">
+<p class="text-xs text-on-surface mb-1.5 font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[14px]">smart_toy</span> Sales Agent:
+                        </p>
+<p class="text-[13px] text-on-surface-variant leading-relaxed">Identified 19:00 turf is empty. Drafted 20% discount offer to 45 local teams who usually play Tuesdays.</p>
+</div>
+</div>
+<div class="flex gap-2 mt-2">
+<button class="flex-1 bg-[#10B981] text-white py-2.5 rounded-xl text-sm font-bold shadow-md hover:-translate-y-0.5 transition-transform">Approve</button>
+<button class="flex-1 bg-surface-container-lowest border-2 border-error/30 text-error py-2.5 rounded-xl text-sm font-bold hover:bg-error-container/30 hover:-translate-y-0.5 transition-all">Escalate</button>
+</div>
+<div class="w-24 h-1 bg-outline-variant/40 rounded-full mx-auto mt-6"></div>
+</div>
+<div class="absolute -top-4 right-10 flex flex-col items-end gap-2">
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-white font-label-caps uppercase opacity-60 tracking-wider drop-shadow-md">Parallax hero depth</span>
+<div class="w-4 h-[1px] bg-white/50"></div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-white font-label-caps uppercase opacity-60 tracking-wider drop-shadow-md">Scroll reveal</span>
+<div class="w-4 h-[1px] bg-white/50"></div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-white font-label-caps uppercase opacity-60 tracking-wider drop-shadow-md">UI tiles lift on hover</span>
+<div class="w-4 h-[1px] bg-white/50"></div>
+</div>
+</div></div>
+</div>
+</section>
+<!-- SECTION 2: AI AGENT CARDS -->
+<section class="py-section-gap bg-surface relative overflow-hidden network-bg">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+<div class="max-w-2xl mb-16">
+<h2 class="font-display-lg text-headline-md text-on-surface mb-4">Your AI team keeps venue operations moving.</h2>
+<p class="font-body-main text-body-main text-on-surface-variant">
+                    Six specialized agents monitor demand, customers, schedules, payments, and revenue — drafting the next best action for human approval.
+                </p>
+</div>
+<div class="mb-6 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary/40 pulse-dot"></span>
+<p class="text-[11px] font-label-caps text-on-surface-variant uppercase tracking-widest">Cards scroll-reveal in stagger • hover lift 2px • pulse/glow uses opacity/transform only</p>
+</div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Sales Agent -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl flex flex-col gap-6 group relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/10 transition-colors"></div>
+<div class="h-48 bg-surface-container rounded-xl border border-outline-variant/30 flex flex-col p-4 relative ai-glow overflow-hidden">
+<div class="flex justify-between items-center mb-2 z-10">
+<span class="text-[10px] font-label-caps text-outline uppercase tracking-wider bg-surface/80 px-2 py-1 rounded backdrop-blur shadow-sm">Slot recovery</span>
+<div class="flex items-center gap-1 bg-[#10B981]/15 px-2 py-1 rounded-full border border-[#10B981]/30 backdrop-blur shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] pulse-dot"></span>
+<span class="text-[8px] font-bold text-[#10B981] uppercase tracking-wider">Live</span>
+</div>
+</div>
+<!-- Mini Booking Grid + Trend -->
+<div class="w-full bg-surface-container-lowest rounded-lg shadow-md border border-outline-variant/20 p-3 flex-1 flex flex-col justify-between z-10 relative">
+<div class="flex justify-between items-center mb-2">
+<div class="flex gap-1">
+<div class="w-8 h-1 bg-outline-variant/40 rounded"></div>
+<div class="w-4 h-1 bg-outline-variant/40 rounded"></div>
+</div>
+<div class="bg-[#10B981]/10 text-[#10B981] text-[8px] px-2 py-0.5 rounded font-bold border border-[#10B981]/20">TRENDING UP</div>
+</div>
+<div class="flex gap-1.5 mb-2">
+<!-- Turf slots -->
+<div class="h-8 flex-1 bg-[#10B981]/20 rounded border border-[#10B981]/40 flex items-center justify-center field-lines relative">
+<div class="absolute inset-0 border border-white/20 rounded"></div>
+</div>
+<div class="h-8 flex-1 bg-[#10B981]/20 rounded border border-[#10B981]/40 field-lines"></div>
+<div class="h-8 flex-1 bg-error-container rounded border-2 border-error/50 relative overflow-hidden shadow-inner flex items-center justify-center">
+<span class="text-[8px] text-error font-bold z-10 bg-surface-container-lowest/80 px-1 rounded backdrop-blur-[2px]">19:00 OPEN</span>
+</div>
+<div class="h-8 flex-1 bg-[#10B981]/20 rounded border border-[#10B981]/40 field-lines"></div>
+</div>
+<!-- Revenue trend line -->
+<svg class="w-full h-6 overflow-visible" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0,20 Q20,15 40,18 T70,10 T100,2" fill="none" stroke="#6750a4" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="100" cy="2" fill="#6750a4" r="2"></circle>
+</svg>
+</div>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface text-xl">Sales Agent</h3>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-secondary-container/50 ticket-chip">Fill more slots</span>
+</div>
+<p class="font-body-main text-sm text-on-surface-variant">Monitors capacity and automatically triggers targeted offers to fill empty timeslots.</p>
+</div>
+</div>
+<!-- Support Agent -->
+<div class="bg-surface-container-lowest rounded-2xl border-2 border-[#25D366]/40 shadow-lg p-6 hover:-translate-y-1 transition-all duration-300 flex flex-col gap-6 group relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-[#25D366]/5 rounded-full blur-xl group-hover:bg-[#25D366]/10 transition-colors"></div>
+<div class="h-48 bg-[#EFEAE2] rounded-xl border border-outline-variant/30 flex flex-col relative ai-glow overflow-hidden shadow-inner">
+<!-- WhatsApp Header -->
+<div class="bg-[#075E54] px-4 py-2 flex justify-between items-center z-10 shadow-md">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]">person</span>
+</div>
+<span class="text-white text-[10px] font-bold tracking-wider">WhatsApp support queue</span>
+</div>
+<div class="flex items-center gap-1 bg-[#25D366] px-2 py-0.5 rounded-full shadow-sm border border-white/20">
+<span class="w-1.5 h-1.5 rounded-full bg-white pulse-dot"></span>
+<span class="text-[8px] font-bold text-white uppercase tracking-wider">Alert</span>
+</div>
+</div>
+<!-- Chat Area -->
+<div class="flex flex-col gap-3 z-10 p-3 pt-4">
+<div class="bg-white self-start rounded-xl rounded-tl-sm p-2.5 max-w-[85%] text-[11px] text-[#111B21] shadow-sm font-medium border border-black/5 relative">
+                        Do you have parking available?
+                        <span class="absolute right-1.5 bottom-1 text-[7px] text-gray-400">10:42 AM</span>
+</div>
+<div class="bg-[#D9FDD3] self-end rounded-xl rounded-tr-sm p-2.5 max-w-[85%] text-[11px] text-[#111B21] shadow-sm font-medium border border-black/5 relative mb-6">
+                        Yes! We have 50 spots at the main entrance.
+                        <div class="absolute -bottom-8 right-0 flex gap-1.5 w-[140px] justify-end">
+<button class="bg-[#10B981] text-white text-[9px] px-3 py-1.5 rounded-md font-bold uppercase tracking-wider shadow-md hover:bg-[#059669] transition-colors border border-[#10B981]">Approve</button>
+<button class="bg-white border border-error/40 text-error text-[9px] px-3 py-1.5 rounded-md font-bold uppercase tracking-wider shadow-md hover:bg-error-container/50 transition-colors">Escalate</button>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface text-xl">Support Agent</h3>
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-tertiary-container/50 ticket-chip">24/7 customer answers</span>
+</div>
+<p class="font-body-main text-sm text-on-surface-variant">Handles FAQs, parking queries, and booking adjustments instantly via chat.</p>
+</div>
+</div>
+<!-- Operations Agent -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl flex flex-col gap-6 group relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-outline/5 rounded-full blur-xl group-hover:bg-outline/10 transition-colors"></div>
+<div class="h-48 bg-surface-container rounded-xl border border-outline-variant/30 flex flex-col p-4 relative ai-glow">
+<div class="flex justify-between items-center mb-2 z-10">
+<span class="text-[10px] font-label-caps text-outline uppercase tracking-wider bg-surface/80 px-2 py-1 rounded backdrop-blur shadow-sm">Daily staff brief</span>
+<div class="flex items-center gap-1 bg-surface-variant px-2 py-1 rounded-full border border-outline-variant/50 backdrop-blur shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline pulse-dot"></span>
+<span class="text-[8px] font-bold text-on-surface-variant uppercase tracking-wider">Synced</span>
+</div>
+</div>
+<!-- Venue Status Dashboard -->
+<div class="w-full bg-surface-container-lowest rounded-lg shadow-md border border-outline-variant/20 p-3 flex-1 flex flex-col gap-2.5 z-10 relative">
+<div class="flex justify-between items-center mb-1">
+<div class="text-[9px] font-bold text-on-surface uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-primary">stadium</span> Court Readiness
+                            </div>
+<div class="bg-primary/10 text-primary text-[7px] px-1.5 py-0.5 rounded font-bold border border-primary/20">3 TASKS</div>
+</div>
+<div class="flex items-center justify-between bg-error-container/30 p-1.5 rounded border border-error/20">
+<div class="flex items-center gap-2">
+<div class="w-3.5 h-3.5 rounded-sm bg-error-container border border-error/40 flex items-center justify-center shadow-sm"><span class="text-[8px] text-error font-bold">!</span></div>
+<span class="text-[10px] text-on-surface font-medium">No-show check: Pitch 2</span>
+</div>
+</div>
+<div class="flex items-center justify-between bg-[#10B981]/5 p-1.5 rounded border border-[#10B981]/20">
+<div class="flex items-center gap-2">
+<div class="w-3.5 h-3.5 rounded-sm bg-[#10B981]/20 border border-[#10B981]/50 flex items-center justify-center shadow-sm"><span class="text-[8px] text-[#10B981] font-bold">✓</span></div>
+<span class="text-[10px] text-on-surface-variant">Field setup: Nets</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-1.5 rounded border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<div class="w-3.5 h-3.5 rounded-sm bg-surface border border-outline-variant/50 shadow-inner"></div>
+<span class="text-[10px] text-on-surface-variant">Staff readiness brief</span>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface text-xl">Operations Agent</h3>
+<span class="bg-surface-variant text-on-surface-variant text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-outline-variant/30 ticket-chip">Daily venue ops</span>
+</div>
+<p class="font-body-main text-sm text-on-surface-variant">Generates daily staff checklists based on the day's specific bookings and events.</p>
+</div>
+</div>
+<!-- Growth Agent -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl flex flex-col gap-6 group relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-container/5 rounded-full blur-xl group-hover:bg-primary-container/10 transition-colors"></div>
+<div class="h-48 bg-surface-container rounded-xl border border-outline-variant/30 flex flex-col p-4 relative ai-glow">
+<div class="flex justify-between items-center mb-2 z-10">
+<span class="text-[10px] font-label-caps text-outline uppercase tracking-wider bg-surface/80 px-2 py-1 rounded backdrop-blur shadow-sm">Demand insight</span>
+<div class="flex items-center gap-1 bg-primary-container/20 px-2 py-1 rounded-full border border-primary-container/30 backdrop-blur shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container pulse-dot"></span>
+<span class="text-[8px] font-bold text-primary-container uppercase tracking-wider">Live</span>
+</div>
+</div>
+<!-- Stadium Seating Heatmap Overlay -->
+<div class="w-full bg-surface-container-lowest rounded-lg shadow-md border border-outline-variant/20 p-3 flex-1 relative overflow-hidden flex flex-col justify-between z-10">
+<div class="flex justify-between items-start z-20 relative">
+<div class="bg-surface-variant text-on-surface-variant text-[9px] px-2 py-1 rounded border border-outline-variant/30 shadow-sm font-medium">Court B underused</div>
+<div class="text-[11px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">+15% Demand</div>
+</div>
+<!-- Heatmap Graphic -->
+<div class="absolute inset-x-0 bottom-6 h-16 flex items-end justify-center z-0 opacity-40">
+<div class="w-3/4 h-full border-[12px] border-t-0 border-[#10B981] stadium-arc flex items-end justify-center pb-2">
+<div class="w-3/4 h-3/4 border-[10px] border-t-0 border-[#F59E0B] stadium-arc flex items-end justify-center pb-2">
+<div class="w-3/4 h-3/4 border-[8px] border-t-0 border-[#EF4444] stadium-arc"></div>
+</div>
+</div>
+</div>
+<!-- Revenue Chart Area -->
+<svg class="absolute inset-x-0 bottom-2 w-full h-12 z-10 opacity-70" preserveaspectratio="none" viewbox="0 0 100 40">
+<path d="M0,35 L20,35 L40,25 L60,25 L80,10 L100,10" fill="none" stroke="#6750a4" stroke-width="2"></path>
+<path d="M0,40 L0,35 L20,35 L40,25 L60,25 L80,10 L100,10 L100,40 Z" fill="rgba(103,80,164,0.1)"></path>
+</svg>
+<div class="bg-primary text-on-primary text-[9px] px-2.5 py-1.5 rounded self-start z-20 shadow-lg font-bold border border-white/20 mt-auto promo-alert">Raise prime-time rate 5%</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface text-xl">Growth Agent</h3>
+<span class="bg-primary-container text-on-primary-container text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-primary-container/50 ticket-chip">Revenue optimization</span>
+</div>
+<p class="font-body-main text-sm text-on-surface-variant">Analyzes trends to suggest pricing updates and identifies new revenue opportunities.</p>
+</div>
+</div>
+<!-- Programming Agent -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl flex flex-col gap-6 group relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-[#F43F5E]/5 rounded-full blur-xl group-hover:bg-[#F43F5E]/10 transition-colors"></div>
+<div class="h-48 bg-surface-container rounded-xl border border-outline-variant/30 flex flex-col p-4 relative ai-glow">
+<div class="flex justify-between items-center mb-2 z-10">
+<span class="text-[10px] font-label-caps text-outline uppercase tracking-wider bg-surface/80 px-2 py-1 rounded backdrop-blur shadow-sm">Calendar planner</span>
+<div class="flex items-center gap-1 bg-[#F43F5E]/10 px-2 py-1 rounded-full border border-[#F43F5E]/20 backdrop-blur shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-[#F43F5E] pulse-dot"></span>
+<span class="text-[8px] font-bold text-[#F43F5E] uppercase tracking-wider">Synced</span>
+</div>
+</div>
+<!-- Tournament Bracket + Calendar -->
+<div class="w-full bg-surface-container-lowest rounded-lg shadow-md border border-outline-variant/20 p-2 flex-1 flex flex-col gap-1.5 z-10 relative">
+<div class="flex justify-between text-[8px] text-outline px-2 font-bold uppercase tracking-wider border-b border-outline-variant/20 pb-1"><span>MON</span><span>TUE</span><span>WED</span></div>
+<div class="flex-1 grid grid-cols-3 gap-1.5 px-1 relative">
+<!-- Bracket lines in background -->
+<svg class="absolute inset-0 w-full h-full z-0 opacity-20 pointer-events-none" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M15,20 L30,20 L30,50 L15,50 M30,35 L50,35 M50,35 L50,80 L80,80" fill="none" stroke="#6750a4" stroke-width="2"></path>
+</svg>
+<div class="bg-surface border border-outline-variant/30 rounded p-1 flex flex-col gap-1 z-10 shadow-sm relative">
+<div class="h-5 bg-primary/15 rounded border border-primary/30 w-full flex items-center justify-center gap-1"><span class="material-symbols-outlined text-[8px] text-primary">sports_soccer</span><span class="text-[6px] text-primary font-bold uppercase">League</span></div>
+<div class="w-2 h-0.5 bg-outline-variant/40 absolute -right-1 top-1/2"></div>
+</div>
+<div class="bg-surface border border-outline-variant/30 rounded p-1 flex flex-col gap-1 z-10 shadow-sm relative justify-center">
+<div class="w-2 h-0.5 bg-outline-variant/40 absolute -left-1 top-1/2"></div>
+<div class="h-8 bg-tertiary-container/20 rounded border border-tertiary-container/40 w-full flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[10px] text-tertiary-container">emoji_events</span><span class="text-[6px] text-tertiary-container font-bold uppercase text-center leading-none">Tourney<br/>Final</span></div>
+</div>
+<div class="bg-surface border border-outline-variant/30 rounded p-1 flex flex-col gap-1 z-10 shadow-sm justify-end">
+<div class="h-5 bg-primary/15 rounded border border-primary/30 w-full"></div>
+<div class="h-5 bg-error-container/40 rounded border border-error/30 w-full flex items-center justify-center gap-1"><span class="material-symbols-outlined text-[8px] text-error">music_note</span><span class="text-[6px] text-error font-bold uppercase">Concert</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface text-xl">Programming Agent</h3>
+<span class="bg-error-container text-on-error-container text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-error/30 ticket-chip">Event planning</span>
+</div>
+<p class="font-body-main text-sm text-on-surface-variant">Automates tournament bracketing, league scheduling, and recurring events.</p>
+</div>
+</div>
+<!-- Finance Agent -->
+<div class="bg-surface-container-lowest rounded-2xl border-2 border-primary/40 shadow-lg p-6 hover:-translate-y-1 transition-all duration-300 flex flex-col gap-6 group relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-[#10B981]/5 rounded-full blur-xl group-hover:bg-[#10B981]/10 transition-colors"></div>
+<div class="h-48 bg-surface rounded-xl border border-outline-variant/30 flex flex-col p-4 relative ai-glow shadow-inner">
+<div class="flex justify-between items-center mb-3 z-10">
+<span class="text-[10px] font-label-caps text-outline uppercase tracking-wider bg-surface-container-lowest/80 px-2 py-1 rounded backdrop-blur shadow-sm">Live P&amp;L brief</span>
+<div class="flex items-center gap-1 bg-[#10B981]/15 px-2 py-1 rounded-full border border-[#10B981]/40 backdrop-blur shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] pulse-dot"></span>
+<span class="text-[8px] font-bold text-[#10B981] uppercase tracking-wider">Margin status</span>
+</div>
+</div>
+<!-- Detailed P&L Brief -->
+<div class="w-full flex-1 flex flex-col justify-between z-10 relative bg-surface-container-lowest rounded-lg p-3 shadow-md border border-outline-variant/20">
+<div class="flex justify-between items-end border-b border-outline-variant/20 pb-2 mb-2">
+<div class="flex flex-col">
+<span class="text-[9px] text-outline font-label-caps uppercase tracking-wider mb-0.5">Revenue Counter</span>
+<span class="text-2xl font-display-lg font-bold text-on-surface leading-none">$4,250</span>
+</div>
+<div class="bg-error-container/40 px-2.5 py-1.5 rounded border border-error/20 flex flex-col items-end justify-center shadow-sm">
+<span class="text-[8px] text-on-surface font-medium uppercase tracking-wide">Pending Payments</span>
+<span class="text-xs font-bold text-error">$340</span>
+</div>
+</div>
+<!-- Revenue Chart -->
+<div class="flex items-end gap-1.5 h-10 mt-auto pt-1 relative">
+<div class="absolute top-0 w-full border-t border-dashed border-outline-variant/40 flex justify-end">
+<span class="text-[6px] text-outline-variant -mt-2 bg-surface-container-lowest px-1">Target</span>
+</div>
+<div class="w-full bg-outline-variant/20 rounded-t h-[30%] border border-outline-variant/30 border-b-0"></div>
+<div class="w-full bg-outline-variant/30 rounded-t h-[45%] border border-outline-variant/40 border-b-0"></div>
+<div class="w-full bg-primary/30 rounded-t h-[60%] border border-primary/40 border-b-0"></div>
+<div class="w-full bg-primary/60 rounded-t h-[80%] border border-primary/70 border-b-0"></div>
+<div class="w-full bg-[#10B981] rounded-t h-[100%] shadow-[0_0_10px_rgba(16,185,129,0.5)] border border-[#10B981] border-b-0 relative">
+<div class="absolute -top-1.5 -left-1 w-2 h-2 rounded-full bg-white border-2 border-[#10B981]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface text-xl">Finance Agent</h3>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-secondary-container/50 ticket-chip">Live P&amp;L</span>
+</div>
+<p class="font-body-main text-sm text-on-surface-variant">Tracks real-time profitability, chases late invoices, and reconciles payouts.</p>
+</div>
+</div>
+</div>
+<div class="mt-12 text-center">
+<p class="text-xs text-outline font-body-main">Reduced motion: static imagery and network lines; no pulse; hover uses color only.</p>
+</div>
+</div>
+</section>
+</body></html>
