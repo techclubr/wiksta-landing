@@ -1,561 +1,454 @@
 <!DOCTYPE html>
 
-<html class="light" lang="en"><head>
+<html class="scroll-smooth" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Wiksta - Venue Operating Platform</title>
+<title>Wiksta | Your Venue, Your AI Team</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-primary-fixed-variant": "#4f378a",
-                        "on-tertiary": "#ffffff",
-                        "surface-container-high": "#ece6ee",
-                        "inverse-surface": "#322f35",
-                        "surface-container-highest": "#e6e0e9",
-                        "secondary-fixed": "#e9ddff",
-                        "on-tertiary-fixed-variant": "#594400",
-                        "on-tertiary-fixed": "#241a00",
-                        "tertiary-fixed-dim": "#e7c365",
-                        "surface-tint": "#6750a4",
-                        "primary-fixed": "#e9ddff",
-                        "on-tertiary-container": "#503d00",
-                        "on-secondary-fixed": "#1f1635",
-                        "surface-dim": "#ded8e0",
-                        "tertiary": "#765b00",
-                        "on-secondary-container": "#645a7d",
-                        "on-primary-fixed": "#22005d",
-                        "on-primary": "#ffffff",
-                        "inverse-on-surface": "#f5eff7",
-                        "surface-variant": "#e6e0e9",
-                        "surface-bright": "#fdf7ff",
-                        "on-error": "#ffffff",
-                        "inverse-primary": "#cfbcff",
-                        "surface": "#fdf7ff",
-                        "secondary": "#63597c",
-                        "primary": "#4f378a",
-                        "on-primary-container": "#e0d2ff",
-                        "surface-container-low": "#f8f2fa",
-                        "secondary-container": "#e1d4fd",
-                        "surface-container-lowest": "#ffffff",
-                        "error": "#ba1a1a",
-                        "primary-fixed-dim": "#cfbcff",
-                        "outline-variant": "#cbc4d2",
-                        "tertiary-fixed": "#ffdf93",
-                        "on-error-container": "#93000a",
-                        "background": "#fdf7ff",
-                        "tertiary-container": "#c9a74d",
-                        "secondary-fixed-dim": "#cdc0e9",
-                        "outline": "#7a7582",
-                        "on-surface-variant": "#494551",
-                        "on-secondary-fixed-variant": "#4b4263",
-                        "surface-container": "#f2ecf4",
-                        "on-background": "#1d1b20",
-                        "on-surface": "#1d1b20",
-                        "on-secondary": "#ffffff",
-                        "primary-container": "#6750a4",
-                        "error-container": "#ffdad6"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "unit": "4px",
-                        "margin-desktop": "40px",
-                        "section-gap": "80px",
-                        "gutter": "24px",
-                        "margin-mobile": "16px",
-                        "container-max": "1440px"
-                    },
-                    "fontFamily": {
-                        "headline-md": ["Hanken Grotesk"],
-                        "display-lg": ["Hanken Grotesk"],
-                        "body-main": ["Hanken Grotesk"],
-                        "status-sm": ["Hanken Grotesk"],
-                        "label-caps": ["Hanken Grotesk"]
-                    },
-                    "fontSize": {
-                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
-                        "body-main": ["16px", { "lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400" }],
-                        "status-sm": ["13px", { "lineHeight": "1", "letterSpacing": "0", "fontWeight": "500" }],
-                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
-                    }
-                }
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#2a1700",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#684000",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#4a4453",
+                    "secondary-container": "#8a4cfc",
+                    "surface-variant": "#e2e2e2",
+                    "outline-variant": "#ccc3d6",
+                    "on-tertiary-container": "#fea518",
+                    "surface": "#FFFFFF",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "surface-container": "#eeeeee",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "success": "#10B981",
+                    "on-primary-fixed-variant": "#581db3",
+                    "secondary-fixed": "#eaddff",
+                    "primary-container": "#5b21b6",
+                    "on-primary-fixed": "#250059",
+                    "on-surface-muted": "#6B7280",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-tertiary": "#1F2937",
+                    "border-light": "#F3F4F6",
+                    "border": "#E5E7EB",
+                    "surface-tint": "#713dcc",
+                    "on-secondary-container": "#fffbff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "surface-dim": "#dadada",
+                    "on-error-container": "#93000a",
+                    "outline": "#7b7485",
+                    "on-background": "#1a1c1c",
+                    "inverse-on-surface": "#f0f1f1",
+                    "hero-overlay": "rgba(91, 33, 182, 0.06)",
+                    "tertiary": "#4a2c00",
+                    "surface-bright": "#f9f9f9",
+                    "surface-container-high": "#e8e8e8",
+                    "background": "#f9f9f9",
+                    "on-surface": "#1a1c1c",
+                    "on-primary": "#FFFFFF",
+                    "error": "#EF4444",
+                    "primary-fixed-dim": "#d3bbff",
+                    "on-primary-container": "#c7aaff",
+                    "inverse-surface": "#2f3131",
+                    "on-secondary-fixed": "#25005a",
+                    "on-error": "#ffffff",
+                    "surface-alt": "#F9FAFB",
+                    "secondary": "#712ae2",
+                    "inverse-primary": "#d3bbff",
+                    "primary-fixed": "#ebddff",
+                    "surface-container-low": "#f3f3f3",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary-fixed": "#ffddb8",
+                    "primary": "#420093"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "3xl": "64px",
+                    "section": "120px",
+                    "4xl": "80px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "2xl": "48px",
+                    "gutter": "24px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "5xl": "96px",
+                    "container-max": "1200px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-md": ["Inter"],
+                    "h4": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "display-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "display": ["Inter"],
+                    "h2": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "h3": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.55", "fontWeight": "400"}],
+                    "h1": ["48px", {"lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h4": ["20px", {"lineHeight": "1.35", "fontWeight": "600"}],
+                    "label-caps": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-mobile": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg": ["72px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                    "display": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.3", "letterSpacing": "0.06em", "fontWeight": "600"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
             }
-        }
+          },
+        },
+      }
     </script>
 <style>
-        .glass-panel {
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #420093 0%, #712ae2 100%);
+        }
+        .btn-amber-gradient {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+        }
+        .glass-card {
             background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid rgba(0,0,0,0.04);
-            box-shadow: 0 4px 24px -1px rgba(0,0,0,0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
         }
-        .hero-glass {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(24px) saturate(180%);
-            border: 1px solid rgba(255,255,255,0.1);
-            box-shadow: 0 4px 32px -1px rgba(0,0,0,0.2);
-        }
-        .ai-glow {
-            box-shadow: 0 0 20px rgba(79, 55, 138, 0.15);
-        }
-        .gradient-text {
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-image: linear-gradient(to right, #cfbcff, #ffdf93);
-        }
-        .network-bg {
-            background-color: #fdf7ff;
-            background-image: radial-gradient(#cbc4d2 1px, transparent 1px);
-            background-size: 24px 24px;
-        }
-        .hero-bg {
+        .glass-icon-container {
             position: relative;
-        }
-        .hero-bg::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 50%, rgba(15, 23, 42, 0.3) 100%);
-            z-index: 1;
-        }
-        .pulse-dot {
-            animation: pulse-glow 2s infinite;
-        }
-        @keyframes pulse-glow {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
-            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-        .field-lines {
-            background-image: 
-                linear-gradient(to bottom, transparent 49%, rgba(255,255,255,0.2) 49%, rgba(255,255,255,0.2) 51%, transparent 51%),
-                linear-gradient(to right, transparent 49%, rgba(255,255,255,0.2) 49%, rgba(255,255,255,0.2) 51%, transparent 51%);
-            background-size: 100% 100%, 100% 100%;
-        }
-        .stadium-arc {
-            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(91, 33, 182, 0.05);
         }
     </style>
 </head>
-<body class="bg-background text-on-background font-body-main antialiased selection:bg-primary-container selection:text-on-primary-container">
-<!-- SECTION 1: HEADER + HERO -->
-<header class="bg-surface/70 dark:bg-surface/70 backdrop-blur-xl docked full-width top-0 sticky border-b border-on-surface/5 shadow-sm fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto glass-panel">
-<div class="font-display-lg text-headline-md tracking-tighter text-on-surface dark:text-inverse-on-surface">Wiksta</div>
-<nav class="hidden md:flex items-center gap-gutter"><a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary font-body-main text-body-main pb-1" href="#">Product</a>
-<a class="text-on-surface-variant dark:text-outline font-body-main text-body-main hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 pb-1" href="#">Solutions</a>
-<a class="text-on-surface-variant dark:text-outline font-body-main text-body-main hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 pb-1" href="#">Pricing</a></nav>
-<button class="bg-gradient-to-r from-primary to-[#8A4F7D] text-on-primary px-6 py-2.5 rounded-full font-label-caps hover:-translate-y-0.5 transition-transform shadow-sm">Start free</button>
-</header>
-<section class="relative min-h-[921px] flex items-center pt-24 overflow-hidden bg-slate-900">
-<!-- Background Image -->
-<div class="absolute inset-0 z-0 hero-bg">
-<img class="w-full h-full object-cover" data-alt="A cinematic wide shot of a modern sports stadium and concert venue at night. Bright, dramatic floodlights cut through a subtle mist, illuminating a pristine green turf field in the foreground while a massive, energetic crowd is visible in the background under vibrant violet and pink stage lighting. The aesthetic is high-end, dynamic, and professional, blending sports action with live entertainment energy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAKp6ng7kKbAQo9aUkpYAA1dvVqML88oyOj_LeJoAy8xF7jqc6VDLHqIaowowGMsRu9xCbUQm3xO0nkqTx9Fl_z-JTN_hgp05jZ4H9C44zW_WEJN1VyWHSwAfkqBUNZVWw6fhyQOKTm2ZxtPVuIH4sZ7uxf2BXeBmFPeGarI0OuGWI4-0-An6AtkxdA7arZu3ozbGdwQo8NWvZznE1qnXK9JbVgoMcOcdVvm1STRZ48h8J5rB1ussnHGCsctVzPh42mYB3M6FTQTJp"/>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-border shadow-sm">
+<div class="flex justify-between items-center h-20 px-gutter max-w-container-max mx-auto">
+<div class="text-h3 font-h3 font-bold text-primary">Wiksta</div>
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center space-x-xl font-body-md text-body-md">
+<a class="text-primary font-semibold border-b-2 border-primary pb-1" href="#">Product</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Case Studies</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Pricing</a>
 </div>
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-section-gap items-center">
-<!-- Left Overlay Panel -->
-<div class="lg:col-span-6 hero-glass p-8 md:p-12 rounded-2xl border border-white/10">
-<span class="font-label-caps text-primary-fixed-dim tracking-widest uppercase mb-4 block font-bold">VENUE OPERATING PLATFORM POWERED BY AI AGENTS</span>
-<h1 class="font-display-lg text-display-lg text-white mb-6">
-                    Your venue.<br/>
-                    Your customers.<br/>
-<span class="gradient-text">Your AI team.</span>
-</h1>
-<p class="font-body-main text-body-main text-slate-300 mb-8 max-w-xl text-lg">
-                    Launch your own branded booking and ticketing platform. Wiksta's AI agents monitor sales, recover empty slots, chase payments, support customers, and send owner-ready updates on WhatsApp — so your venue acts before revenue is lost.
-                </p>
-<div class="flex flex-wrap items-center gap-4 mb-10">
-<button class="bg-gradient-to-r from-primary to-[#8A4F7D] text-on-primary px-8 py-4 rounded-full font-label-caps hover:-translate-y-0.5 transition-transform shadow-lg shadow-primary/20 ai-glow border border-white/20">Start free</button>
-<button class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-label-caps hover:-translate-y-0.5 hover:bg-white/15 transition-all flex items-center gap-2">
-                        Watch agents in action
-                        <span class="bg-white/20 text-white px-2 py-1 rounded-full text-[10px] tracking-wider">/wiksta/demo</span>
-</button>
-</div>
-<div class="flex flex-wrap gap-2">
-<span class="bg-white/5 border border-white/10 text-slate-300 px-3 py-1.5 rounded-lg text-[11px] font-label-caps tracking-wider">BRANDED WEB &amp; MOBILE</span>
-<span class="bg-white/5 border border-white/10 text-slate-300 px-3 py-1.5 rounded-lg text-[11px] font-label-caps tracking-wider">WHATSAPP-FIRST OPERATIONS</span>
-<span class="bg-white/5 border border-white/10 text-slate-300 px-3 py-1.5 rounded-lg text-[11px] font-label-caps tracking-wider">HUMAN APPROVALS</span>
-<span class="bg-white/5 border border-white/10 text-slate-300 px-3 py-1.5 rounded-lg text-[11px] font-label-caps tracking-wider">LIVE P&amp;L</span>
-<span class="bg-white/5 border border-white/10 text-slate-300 px-3 py-1.5 rounded-lg text-[11px] font-label-caps tracking-wider">BUILT FOR VENUES</span>
+<div class="flex items-center space-x-md">
+<button class="hidden md:block px-lg py-sm rounded-full text-primary font-semibold hover:bg-surface-container-low transition-all">Login</button>
+<button class="btn-gradient px-lg py-sm rounded-full text-on-primary font-semibold active:scale-95 transition-transform">Get Started</button>
 </div>
 </div>
-<!-- Right Product Proof Cluster -->
-<div class="lg:col-span-6 relative h-[600px] hidden lg:block">
-<!-- Connecting Lines SVG -->
-<svg class="absolute inset-0 w-full h-full z-0" style="opacity: 0.3;">
-<path d="M 100 150 Q 200 150 250 250 T 400 350" fill="none" stroke="#cfbcff" stroke-dasharray="4 4" stroke-width="1.5"></path>
-<path d="M 300 100 Q 400 200 350 400" fill="none" stroke="#10B981" stroke-dasharray="4 4" stroke-width="1.5"></path>
-</svg>
-<!-- Dashboard-shaped Live P&L mockup -->
-<div class="absolute top-10 left-0 w-[420px] bg-surface/95 backdrop-blur-xl p-6 rounded-2xl hover:-translate-y-2 transition-transform duration-300 z-10 ai-glow shadow-2xl border border-white/60">
-<div class="absolute -top-4 left-6 bg-surface-container-highest px-3 py-1.5 rounded-full text-[11px] font-label-caps text-on-surface-variant uppercase shadow-md border border-outline-variant/30 flex items-center gap-2">
-<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] pulse-dot"></span>
-    Owner-ready finance brief
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-section pb-section overflow-hidden mt-20">
+<div class="absolute inset-0 bg-hero-overlay pointer-events-none"></div>
+<div class="max-w-container-max mx-auto px-gutter relative z-10 flex flex-col items-center text-center">
+<span class="font-label-caps text-label-caps text-primary bg-primary/10 px-md py-xs rounded-full mb-lg uppercase tracking-widest">Venue operating platform powered by AI agents</span>
+<h1 class="font-display text-display max-w-4xl mb-xl">Your venue. Your AI team. <span class="text-primary">No dashboard required.</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-2xl">
+                Launch your own branded booking platform. AI agents monitor sales, recover empty slots, chase payments, and support customers on WhatsApp.
+            </p>
+<div class="flex flex-col sm:flex-row gap-md items-center mb-section">
+<button class="btn-gradient px-xl py-md rounded-full text-on-primary font-semibold text-body-lg hover:shadow-lg transition-all active:scale-95">Start free</button>
+<button class="px-xl py-md rounded-full border-2 border-primary text-primary font-semibold text-body-lg hover:bg-primary/5 transition-all active:scale-95">See how it works</button>
 </div>
-<div class="flex justify-between items-center mb-6 border-b border-outline-variant/30 pb-4">
-<span class="font-headline-md text-on-surface text-xl">Live P&amp;L</span>
-<div class="bg-[#10B981]/15 text-[#10B981] text-sm px-3 py-1 rounded-full font-bold border border-[#10B981]/30">+12% Margin</div>
-</div>
-<div class="space-y-6">
-<div class="flex flex-col">
-<span class="text-sm font-label-caps text-outline uppercase tracking-wider mb-1">Revenue Today</span>
-<span class="text-4xl font-display-lg font-bold text-on-surface">$4,250</span>
-</div>
-<!-- Bar Chart -->
-<div class="h-24 w-full flex items-end gap-3 px-1">
-<div class="w-full bg-outline-variant/30 rounded-t-md h-[30%]"></div>
-<div class="w-full bg-outline-variant/50 rounded-t-md h-[45%]"></div>
-<div class="w-full bg-primary/40 rounded-t-md h-[60%] hover:bg-primary/60 transition-colors"></div>
-<div class="w-full bg-primary/70 rounded-t-md h-[80%] hover:bg-primary/90 transition-colors"></div>
-<div class="w-full bg-[#10B981] rounded-t-md h-[100%] shadow-[0_0_15px_rgba(16,185,129,0.5)] relative">
-<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-lowest border border-outline-variant/30 text-on-surface text-[10px] px-2.5 py-1.5 rounded shadow-lg font-bold z-10 whitespace-nowrap">Now</div>
+<!-- Dashboard Mockup Overlay -->
+<div class="w-full max-w-5xl mx-auto rounded-xl overflow-hidden shadow-2xl border border-border bg-surface">
+<img alt="A high-fidelity dashboard UI of the Wiksta platform showing a booking calendar, sales analytics charts with violet and amber lines, and a list of active AI agents. The aesthetic is clean and modern, set against a bright light-mode interface with elegant rounded corners and subtle shadows." class="w-full h-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ugzJLLX_dY8cOXav2EB2OI0DU1lRayoIYsPAtLVJEsRgqmUFVVdnkDbIAPvsHegz9k0QWL2H4IT1D2mpujvT2GoYznqx1ujcJ_f-hQugHSLHiBFZcR-cLkeaIndvwSIBD4Lj6YwwOR0xONnnd1z_HtZAISpC4gPYzd8Fxjc8N28S67eWFK_uF5in7fU9tXkSF2DYML194NuBeVfRnnlQEr5OziqLGbpmdyPLAiZmH9PlHIkIMvAyRLJZhA"/>
 </div>
 </div>
-<div class="flex justify-between items-center bg-error-container p-4 rounded-xl border border-error/20">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-error text-lg">warning</span>
-<span class="text-sm font-semibold text-on-error-container">Pending payments (2)</span>
+</section>
+<!-- Problem/Solution Section -->
+<section class="py-section bg-surface-alt">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-section">
+<span class="font-label-caps text-label-caps text-primary mb-sm block">THE COMPARISON</span>
+<h2 class="font-h1 text-h1">Old ways vs. The Wiksta Era</h2>
 </div>
-<span class="text-base font-bold text-error">$340</span>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2xl">
+<!-- Old Way -->
+<div class="bg-surface p-xl rounded-xl border border-border shadow-sm">
+<h3 class="font-h3 text-h3 mb-xl text-on-surface-muted">The Manual Headache</h3>
+<ul class="space-y-md">
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-error mt-1" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<p class="text-on-surface-variant font-body-md">Manually chasing late payments and unconfirmed bookings.</p>
+</li>
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-error mt-1" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<p class="text-on-surface-variant font-body-md">Siloed data buried in generic booking platform dashboards.</p>
+</li>
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-error mt-1" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<p class="text-on-surface-variant font-body-md">Empty slots stay empty because no one had time to call the waitlist.</p>
+</li>
+</ul>
+</div>
+<!-- Wiksta Way -->
+<div class="bg-primary/5 p-xl rounded-xl border-2 border-primary/20 shadow-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-sm bg-primary text-on-primary rounded-bl-xl font-label-sm">BEST CHOICE</div>
+<h3 class="font-h3 text-h3 mb-xl text-primary">The AI-Powered Flow</h3>
+<ul class="space-y-md">
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-success mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<p class="text-on-surface font-body-md">Instant WhatsApp triggers for payments and confirmations.</p>
+</li>
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-success mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<p class="text-on-surface font-body-md">100% venue-owned data with proprietary analytics engine.</p>
+</li>
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-success mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<p class="text-on-surface font-body-md">AI agents automatically pitch empty slots to your best regulars.</p>
+</li>
+</ul>
 </div>
 </div>
 </div>
-<!-- Phone-shaped WhatsApp mockup -->
-<div class="absolute top-48 right-0 w-[300px] bg-surface-container-lowest rounded-[2.5rem] border-[8px] border-surface-variant shadow-2xl p-5 hover:-translate-y-2 transition-transform duration-300 z-20">
-<div class="absolute -top-5 right-6 bg-surface-container-highest px-3 py-1.5 rounded-full text-[11px] font-label-caps text-on-surface-variant uppercase shadow-md border border-outline-variant/30 flex items-center gap-2">
-<span class="w-1.5 h-1.5 rounded-full bg-[#25D366] pulse-dot"></span>
-    WhatsApp-first operations
+</section>
+<!-- WhatsApp-First Operations -->
+<section class="py-section">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-section">
+<span class="font-label-caps text-label-caps text-primary mb-sm block uppercase">Mobile-First Control</span>
+<h2 class="font-h1 text-h1 mb-md">Run the venue from WhatsApp.<br/>Not from another dashboard.</h2>
 </div>
-<div class="w-16 h-1.5 bg-outline-variant/50 rounded-full mx-auto mb-4"></div>
-<div class="flex items-center gap-3 mb-5 pb-3 border-b border-outline-variant/20">
-<div class="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center shadow-md">
-<span class="material-symbols-outlined text-white text-lg">chat</span>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+<!-- Card 1 -->
+<div class="glass-card p-xl rounded-xl border border-border flex flex-col gap-md hover:shadow-xl transition-all group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">notifications_active</span>
 </div>
+<h4 class="font-h4 text-h4">Empty Slot Alert</h4>
+<p class="text-on-surface-variant">The agent identifies a gap in tomorrow's schedule and sends you a WhatsApp prompt to blast a 10% discount to local regulars.</p>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-xl rounded-xl border border-border flex flex-col gap-md hover:shadow-xl transition-all group">
+<div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">summarize</span>
+</div>
+<h4 class="font-h4 text-h4">Daily Brief</h4>
+<p class="text-on-surface-variant">A succinct summary delivered every morning: Yesterday's sales performance, staff tasks for today, and top customer concerns.</p>
+</div>
+<!-- Card 3 -->
+<div class="glass-card p-xl rounded-xl border border-border flex flex-col gap-md hover:shadow-xl transition-all group">
+<div class="w-12 h-12 bg-tertiary-container/20 rounded-lg flex items-center justify-center text-on-tertiary-container group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">insights</span>
+</div>
+<h4 class="font-h4 text-h4">Owner Insights</h4>
+<p class="text-on-surface-variant">Real-time revenue, occupancy, and margin data delivered as a natural conversation. Just ask "How are we doing?" in the chat.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Team Section -->
+<section class="py-section bg-surface-bright">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col md:flex-row justify-between items-end mb-section gap-lg">
+<div class="max-w-2xl">
+<span class="font-label-caps text-label-caps text-primary mb-sm block uppercase">The Virtual Workforce</span>
+<h2 class="font-h1 text-h1">Six AI agents working behind every booking, event, and payment.</h2>
+</div>
+<div class="hidden md:block">
+<button class="px-xl py-sm rounded-full border border-outline text-on-surface-variant hover:text-primary transition-colors">Learn about training agents</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-xl">
+<!-- Agent 1 -->
+<div class="flex flex-col items-center text-center p-xl bg-surface border border-border rounded-xl group hover:border-primary/30 transition-all">
+<div class="w-24 h-24 mb-xl relative">
+<div class="absolute inset-0 bg-primary/5 rounded-2xl rotate-3 group-hover:rotate-6 transition-transform"></div>
+<div class="glass-icon-container relative w-full h-full rounded-2xl flex items-center justify-center p-4">
+<img alt="A sleek, futuristic icon of an upward-pointing arrow inside a circle, designed with a translucent glassmorphism effect and vibrant violet-to-amber neon stroke lines. The icon represents growth and sales acceleration in a minimalist digital art style." class="w-16 h-16 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uj_X7IMWmCJcTTOnTvROt7qRSI_XFY7EU3zluSCaMJVMRuB02agOuNdlx-D7aGuhQWIPOSkYrb3tqeQ7Qq9_xqjdUR39EMV2Eaflei36pP94kviwjhIOHjJ9E7SSguf0g0a8Y-Y45WHuX-oBdK8HW2UTJcyGhdiVMW5usX2dTNiISlQf4o51B-IkkbZOjGveH-4IXJnKkO6649WIFArZ6_O3p03dcaHvLmm-ownYGTyPhqm-UB71ECZCRE"/>
+</div>
+</div>
+<h4 class="font-h4 text-h4 mb-sm">Booking Agent</h4>
+<p class="text-on-surface-variant text-body-sm">Handles multi-stage inquiries and secures deposits 24/7 via chat.</p>
+</div>
+<!-- Agent 2 -->
+<div class="flex flex-col items-center text-center p-xl bg-surface border border-border rounded-xl group hover:border-primary/30 transition-all">
+<div class="w-24 h-24 mb-xl relative">
+<div class="absolute inset-0 bg-primary/5 rounded-2xl -rotate-3 group-hover:-rotate-6 transition-transform"></div>
+<div class="glass-icon-container relative w-full h-full rounded-2xl flex items-center justify-center p-4">
+<img alt="A stylized headset icon within a speech bubble, featuring a glassmorphism aesthetic with soft translucent textures and glowing purple and gold outlines. This clean icon signifies customer support and interaction, rendered with a professional SaaS design language." class="w-16 h-16 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uj_X7IMWmCJcTTOnTvROt7qRSI_XFY7EU3zluSCaMJVMRuB02agOuNdlx-D7aGuhQWIPOSkYrb3tqeQ7Qq9_xqjdUR39EMV2Eaflei36pP94kviwjhIOHjJ9E7SSguf0g0a8Y-Y45WHuX-oBdK8HW2UTJcyGhdiVMW5usX2dTNiISlQf4o51B-IkkbZOjGveH-4IXJnKkO6649WIFArZ6_O3p03dcaHvLmm-ownYGTyPhqm-UB71ECZCRE"/>
+</div>
+</div>
+<h4 class="font-h4 text-h4 mb-sm">Revenue Agent</h4>
+<p class="text-on-surface-variant text-body-sm">Optimizes pricing based on seasonal demand and local events.</p>
+</div>
+<!-- Agent 3 -->
+<div class="flex flex-col items-center text-center p-xl bg-surface border border-border rounded-xl group hover:border-primary/30 transition-all">
+<div class="w-24 h-24 mb-xl relative">
+<div class="absolute inset-0 bg-primary/5 rounded-2xl rotate-3 group-hover:rotate-6 transition-transform"></div>
+<div class="glass-icon-container relative w-full h-full rounded-2xl flex items-center justify-center p-4">
+<img alt="An interlocking gear icon with a glass-like finish, featuring subtle gradients of violet and amber along its edges. The design uses light-mode shadows to create a sense of depth, representing operational efficiency and technical processes in a modern enterprise UI." class="w-16 h-16 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uj_X7IMWmCJcTTOnTvROt7qRSI_XFY7EU3zluSCaMJVMRuB02agOuNdlx-D7aGuhQWIPOSkYrb3tqeQ7Qq9_xqjdUR39EMV2Eaflei36pP94kviwjhIOHjJ9E7SSguf0g0a8Y-Y45WHuX-oBdK8HW2UTJcyGhdiVMW5usX2dTNiISlQf4o51B-IkkbZOjGveH-4IXJnKkO6649WIFArZ6_O3p03dcaHvLmm-ownYGTyPhqm-UB71ECZCRE"/>
+</div>
+</div>
+<h4 class="font-h4 text-h4 mb-sm">Support Agent</h4>
+<p class="text-on-surface-variant text-body-sm">Answers facility questions, WiFi codes, and parking info instantly.</p>
+</div>
+<!-- Agent 4 -->
+<div class="flex flex-col items-center text-center p-xl bg-surface border border-border rounded-xl group hover:border-primary/30 transition-all">
+<div class="w-24 h-24 mb-xl relative">
+<div class="absolute inset-0 bg-primary/5 rounded-2xl -rotate-3 group-hover:-rotate-6 transition-transform"></div>
+<div class="glass-icon-container relative w-full h-full rounded-2xl flex items-center justify-center p-4">
+<img alt="A target and arrow icon with a translucent glass background, outlined with vibrant, thin lines of amber and deep violet. The icon is minimalist and sleek, symbolizing growth, precision, and strategic marketing within a professional software ecosystem." class="w-16 h-16 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uj_X7IMWmCJcTTOnTvROt7qRSI_XFY7EU3zluSCaMJVMRuB02agOuNdlx-D7aGuhQWIPOSkYrb3tqeQ7Qq9_xqjdUR39EMV2Eaflei36pP94kviwjhIOHjJ9E7SSguf0g0a8Y-Y45WHuX-oBdK8HW2UTJcyGhdiVMW5usX2dTNiISlQf4o51B-IkkbZOjGveH-4IXJnKkO6649WIFArZ6_O3p03dcaHvLmm-ownYGTyPhqm-UB71ECZCRE"/>
+</div>
+</div>
+<h4 class="font-h4 text-h4 mb-sm">Campaign Agent</h4>
+<p class="text-on-surface-variant text-body-sm">Launches targeted WhatsApp promos to fill unexpected cancellations.</p>
+</div>
+<!-- Agent 5 -->
+<div class="flex flex-col items-center text-center p-xl bg-surface border border-border rounded-xl group hover:border-primary/30 transition-all">
+<div class="w-24 h-24 mb-xl relative">
+<div class="absolute inset-0 bg-primary/5 rounded-2xl rotate-3 group-hover:rotate-6 transition-transform"></div>
+<div class="glass-icon-container relative w-full h-full rounded-2xl flex items-center justify-center p-4">
+<img alt="A calendar icon with a programming symbol in the center, rendered with a frosted glass effect and delicate neon-lit edges in violet and orange. The icon represents schedule programming and automation, utilizing a clean, corporate editorial aesthetic." class="w-16 h-16 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uj_X7IMWmCJcTTOnTvROt7qRSI_XFY7EU3zluSCaMJVMRuB02agOuNdlx-D7aGuhQWIPOSkYrb3tqeQ7Qq9_xqjdUR39EMV2Eaflei36pP94kviwjhIOHjJ9E7SSguf0g0a8Y-Y45WHuX-oBdK8HW2UTJcyGhdiVMW5usX2dTNiISlQf4o51B-IkkbZOjGveH-4IXJnKkO6649WIFArZ6_O3p03dcaHvLmm-ownYGTyPhqm-UB71ECZCRE"/>
+</div>
+</div>
+<h4 class="font-h4 text-h4 mb-sm">Operations Agent</h4>
+<p class="text-on-surface-variant text-body-sm">Coordinates staff schedules and facility maintenance checklists.</p>
+</div>
+<!-- Agent 6 -->
+<div class="flex flex-col items-center text-center p-xl bg-surface border border-border rounded-xl group hover:border-primary/30 transition-all">
+<div class="w-24 h-24 mb-xl relative">
+<div class="absolute inset-0 bg-primary/5 rounded-2xl -rotate-3 group-hover:-rotate-6 transition-transform"></div>
+<div class="glass-icon-container relative w-full h-full rounded-2xl flex items-center justify-center p-4">
+<img alt="A shield icon containing a dollar sign, featuring a translucent glassmorphism design with soft purple and golden-yellow edge highlights. The icon symbolizes financial security and revenue protection in a contemporary, high-contrast light-mode UI style." class="w-16 h-16 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uj_X7IMWmCJcTTOnTvROt7qRSI_XFY7EU3zluSCaMJVMRuB02agOuNdlx-D7aGuhQWIPOSkYrb3tqeQ7Qq9_xqjdUR39EMV2Eaflei36pP94kviwjhIOHjJ9E7SSguf0g0a8Y-Y45WHuX-oBdK8HW2UTJcyGhdiVMW5usX2dTNiISlQf4o51B-IkkbZOjGveH-4IXJnKkO6649WIFArZ6_O3p03dcaHvLmm-ownYGTyPhqm-UB71ECZCRE"/>
+</div>
+</div>
+<h4 class="font-h4 text-h4 mb-sm">Finance Agent</h4>
+<p class="text-on-surface-variant text-body-sm">Chases late payments, generates invoices, and manages payouts.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Section -->
+<section class="py-section border-t border-border">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-xl">
+<p class="font-label-sm text-label-sm text-on-surface-muted uppercase tracking-[0.2em]">Trusted by 500+ world-class venues</p>
+</div>
+<!-- Trust Badges -->
+<div class="flex flex-wrap justify-center items-center gap-2xl opacity-50 grayscale hover:grayscale-0 transition-all mb-section">
+<span class="font-h3 text-h3 font-bold tracking-tight">VISTA HALL</span>
+<span class="font-h3 text-h3 font-bold tracking-tight">THE LOFT</span>
+<span class="font-h3 text-h3 font-bold tracking-tight">URBAN GARDEN</span>
+<span class="font-h3 text-h3 font-bold tracking-tight">CENTRAL HUB</span>
+<span class="font-h3 text-h3 font-bold tracking-tight">NOBLE SUITES</span>
+</div>
+<!-- Testimonials -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<div class="p-xl bg-white border border-border rounded-xl shadow-sm italic relative">
+<span class="text-primary text-5xl absolute -top-4 -left-2 opacity-20">"</span>
+<p class="text-on-surface-variant mb-lg font-body-lg">Wiksta's AI agents didn't just save us time; they literally recovered $14k in empty slots in the first month. We'll never go back to manual dashboards."</p>
+<div class="flex items-center gap-md not-italic">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim"></div>
 <div>
-<span class="font-headline-md text-on-surface text-base block">Owner brief</span>
-<span class="text-xs text-[#25D366] font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#25D366] inline-block"></span> Online</span>
+<p class="font-bold text-on-surface">Marcus Chen</p>
+<p class="text-body-sm text-on-surface-muted">Owner, The Glass House Venue</p>
 </div>
 </div>
-<div class="space-y-4 mb-5 bg-[#EFEAE2] -mx-5 px-5 py-5 h-[220px] overflow-hidden relative border-y border-outline-variant/10">
-<div class="bg-surface-container-lowest rounded-2xl rounded-tl-sm p-3.5 max-w-[90%] shadow-sm self-start relative">
-<p class="text-xs text-on-surface mb-1.5 font-bold flex items-center gap-1">
-<span class="material-symbols-outlined text-primary text-[14px]">smart_toy</span> Sales Agent:
-                        </p>
-<p class="text-[13px] text-on-surface-variant leading-relaxed">Identified 19:00 turf is empty. Drafted 20% discount offer to 45 local teams who usually play Tuesdays.</p>
+</div>
+<div class="p-xl bg-white border border-border rounded-xl shadow-sm italic relative">
+<span class="text-primary text-5xl absolute -top-4 -left-2 opacity-20">"</span>
+<p class="text-on-surface-variant mb-lg font-body-lg">Being able to run my entire sales pipeline through a single WhatsApp thread is life-changing. My customers love the speed, and I love the data ownership."</p>
+<div class="flex items-center gap-md not-italic">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed-dim"></div>
+<div>
+<p class="font-bold text-on-surface">Sarah Jennings</p>
+<p class="text-body-sm text-on-surface-muted">General Manager, Grand Park Events</p>
 </div>
 </div>
-<div class="flex gap-2 mt-2">
-<button class="flex-1 bg-[#10B981] text-white py-2.5 rounded-xl text-sm font-bold shadow-md hover:-translate-y-0.5 transition-transform">Approve</button>
-<button class="flex-1 bg-surface-container-lowest border-2 border-error/30 text-error py-2.5 rounded-xl text-sm font-bold hover:bg-error-container/30 hover:-translate-y-0.5 transition-all">Escalate</button>
 </div>
-<div class="w-24 h-1 bg-outline-variant/40 rounded-full mx-auto mt-6"></div>
 </div>
-<div class="absolute -top-4 right-10 flex flex-col items-end gap-2">
-<div class="flex items-center gap-2">
-<span class="text-[10px] text-white font-label-caps uppercase opacity-60 tracking-wider drop-shadow-md">Parallax hero depth</span>
-<div class="w-4 h-[1px] bg-white/50"></div>
 </div>
-<div class="flex items-center gap-2">
-<span class="text-[10px] text-white font-label-caps uppercase opacity-60 tracking-wider drop-shadow-md">Scroll reveal</span>
-<div class="w-4 h-[1px] bg-white/50"></div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-section bg-primary-container relative overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<div class="absolute top-0 right-0 w-96 h-96 bg-tertiary-container blur-3xl rounded-full translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-0 left-0 w-96 h-96 bg-on-primary-container blur-3xl rounded-full -translate-x-1/2 translate-y-1/2"></div>
 </div>
-<div class="flex items-center gap-2">
-<span class="text-[10px] text-white font-label-caps uppercase opacity-60 tracking-wider drop-shadow-md">UI tiles lift on hover</span>
-<div class="w-4 h-[1px] bg-white/50"></div>
-</div>
-</div></div>
+<div class="max-w-container-max mx-auto px-gutter text-center relative z-10">
+<h2 class="font-display text-display text-on-primary mb-xl max-w-4xl mx-auto">The next generation of venues will not rent their customers from platforms.</h2>
+<p class="text-on-primary-container text-body-lg max-w-2xl mx-auto mb-2xl">Reclaim your brand. Own your data. Automate your operations. Start your free 14-day trial today.</p>
+<button class="btn-amber-gradient px-3xl py-md rounded-full text-on-tertiary-fixed font-bold text-body-lg shadow-xl hover:scale-105 transition-transform active:scale-95">Start free</button>
 </div>
 </section>
-<!-- SECTION 2: AI AGENT CARDS -->
-<section class="py-section-gap bg-surface relative overflow-hidden network-bg">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-<div class="max-w-2xl mb-16">
-<h2 class="font-display-lg text-headline-md text-on-surface mb-4">Your AI team keeps venue operations moving.</h2>
-<p class="font-body-main text-body-main text-on-surface-variant">
-                    Six specialized agents monitor demand, customers, schedules, payments, and revenue — drafting the next best action for human approval.
-                </p>
-</div>
-<div class="mb-6 flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-primary/40 pulse-dot"></span>
-<p class="text-[11px] font-label-caps text-on-surface-variant uppercase tracking-widest">Cards scroll-reveal in stagger • hover lift 2px • pulse/glow uses opacity/transform only</p>
-</div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-<!-- Sales Agent -->
-<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl flex flex-col gap-6 group relative overflow-hidden">
-<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/10 transition-colors"></div>
-<div class="h-48 bg-surface-container rounded-xl border border-outline-variant/30 flex flex-col p-4 relative ai-glow overflow-hidden">
-<div class="flex justify-between items-center mb-2 z-10">
-<span class="text-[10px] font-label-caps text-outline uppercase tracking-wider bg-surface/80 px-2 py-1 rounded backdrop-blur shadow-sm">Slot recovery</span>
-<div class="flex items-center gap-1 bg-[#10B981]/15 px-2 py-1 rounded-full border border-[#10B981]/30 backdrop-blur shadow-sm">
-<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] pulse-dot"></span>
-<span class="text-[8px] font-bold text-[#10B981] uppercase tracking-wider">Live</span>
-</div>
-</div>
-<!-- Mini Booking Grid + Trend -->
-<div class="w-full bg-surface-container-lowest rounded-lg shadow-md border border-outline-variant/20 p-3 flex-1 flex flex-col justify-between z-10 relative">
-<div class="flex justify-between items-center mb-2">
-<div class="flex gap-1">
-<div class="w-8 h-1 bg-outline-variant/40 rounded"></div>
-<div class="w-4 h-1 bg-outline-variant/40 rounded"></div>
-</div>
-<div class="bg-[#10B981]/10 text-[#10B981] text-[8px] px-2 py-0.5 rounded font-bold border border-[#10B981]/20">TRENDING UP</div>
-</div>
-<div class="flex gap-1.5 mb-2">
-<!-- Turf slots -->
-<div class="h-8 flex-1 bg-[#10B981]/20 rounded border border-[#10B981]/40 flex items-center justify-center field-lines relative">
-<div class="absolute inset-0 border border-white/20 rounded"></div>
-</div>
-<div class="h-8 flex-1 bg-[#10B981]/20 rounded border border-[#10B981]/40 field-lines"></div>
-<div class="h-8 flex-1 bg-error-container rounded border-2 border-error/50 relative overflow-hidden shadow-inner flex items-center justify-center">
-<span class="text-[8px] text-error font-bold z-10 bg-surface-container-lowest/80 px-1 rounded backdrop-blur-[2px]">19:00 OPEN</span>
-</div>
-<div class="h-8 flex-1 bg-[#10B981]/20 rounded border border-[#10B981]/40 field-lines"></div>
-</div>
-<!-- Revenue trend line -->
-<svg class="w-full h-6 overflow-visible" preserveaspectratio="none" viewbox="0 0 100 20">
-<path d="M0,20 Q20,15 40,18 T70,10 T100,2" fill="none" stroke="#6750a4" stroke-linecap="round" stroke-width="2"></path>
-<circle cx="100" cy="2" fill="#6750a4" r="2"></circle>
-</svg>
-</div>
-</div>
-<div class="relative z-10">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline-md text-on-surface text-xl">Sales Agent</h3>
-<span class="bg-secondary-container text-on-secondary-container text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-secondary-container/50 ticket-chip">Fill more slots</span>
-</div>
-<p class="font-body-main text-sm text-on-surface-variant">Monitors capacity and automatically triggers targeted offers to fill empty timeslots.</p>
-</div>
-</div>
-<!-- Support Agent -->
-<div class="bg-surface-container-lowest rounded-2xl border-2 border-[#25D366]/40 shadow-lg p-6 hover:-translate-y-1 transition-all duration-300 flex flex-col gap-6 group relative overflow-hidden">
-<div class="absolute -right-4 -top-4 w-24 h-24 bg-[#25D366]/5 rounded-full blur-xl group-hover:bg-[#25D366]/10 transition-colors"></div>
-<div class="h-48 bg-[#EFEAE2] rounded-xl border border-outline-variant/30 flex flex-col relative ai-glow overflow-hidden shadow-inner">
-<!-- WhatsApp Header -->
-<div class="bg-[#075E54] px-4 py-2 flex justify-between items-center z-10 shadow-md">
-<div class="flex items-center gap-2">
-<div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
-<span class="material-symbols-outlined text-white text-[12px]">person</span>
-</div>
-<span class="text-white text-[10px] font-bold tracking-wider">WhatsApp support queue</span>
-</div>
-<div class="flex items-center gap-1 bg-[#25D366] px-2 py-0.5 rounded-full shadow-sm border border-white/20">
-<span class="w-1.5 h-1.5 rounded-full bg-white pulse-dot"></span>
-<span class="text-[8px] font-bold text-white uppercase tracking-wider">Alert</span>
-</div>
-</div>
-<!-- Chat Area -->
-<div class="flex flex-col gap-3 z-10 p-3 pt-4">
-<div class="bg-white self-start rounded-xl rounded-tl-sm p-2.5 max-w-[85%] text-[11px] text-[#111B21] shadow-sm font-medium border border-black/5 relative">
-                        Do you have parking available?
-                        <span class="absolute right-1.5 bottom-1 text-[7px] text-gray-400">10:42 AM</span>
-</div>
-<div class="bg-[#D9FDD3] self-end rounded-xl rounded-tr-sm p-2.5 max-w-[85%] text-[11px] text-[#111B21] shadow-sm font-medium border border-black/5 relative mb-6">
-                        Yes! We have 50 spots at the main entrance.
-                        <div class="absolute -bottom-8 right-0 flex gap-1.5 w-[140px] justify-end">
-<button class="bg-[#10B981] text-white text-[9px] px-3 py-1.5 rounded-md font-bold uppercase tracking-wider shadow-md hover:bg-[#059669] transition-colors border border-[#10B981]">Approve</button>
-<button class="bg-white border border-error/40 text-error text-[9px] px-3 py-1.5 rounded-md font-bold uppercase tracking-wider shadow-md hover:bg-error-container/50 transition-colors">Escalate</button>
-</div>
-</div>
-</div>
-</div>
-<div class="relative z-10">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline-md text-on-surface text-xl">Support Agent</h3>
-<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-tertiary-container/50 ticket-chip">24/7 customer answers</span>
-</div>
-<p class="font-body-main text-sm text-on-surface-variant">Handles FAQs, parking queries, and booking adjustments instantly via chat.</p>
-</div>
-</div>
-<!-- Operations Agent -->
-<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl flex flex-col gap-6 group relative overflow-hidden">
-<div class="absolute -right-4 -top-4 w-24 h-24 bg-outline/5 rounded-full blur-xl group-hover:bg-outline/10 transition-colors"></div>
-<div class="h-48 bg-surface-container rounded-xl border border-outline-variant/30 flex flex-col p-4 relative ai-glow">
-<div class="flex justify-between items-center mb-2 z-10">
-<span class="text-[10px] font-label-caps text-outline uppercase tracking-wider bg-surface/80 px-2 py-1 rounded backdrop-blur shadow-sm">Daily staff brief</span>
-<div class="flex items-center gap-1 bg-surface-variant px-2 py-1 rounded-full border border-outline-variant/50 backdrop-blur shadow-sm">
-<span class="w-1.5 h-1.5 rounded-full bg-outline pulse-dot"></span>
-<span class="text-[8px] font-bold text-on-surface-variant uppercase tracking-wider">Synced</span>
-</div>
-</div>
-<!-- Venue Status Dashboard -->
-<div class="w-full bg-surface-container-lowest rounded-lg shadow-md border border-outline-variant/20 p-3 flex-1 flex flex-col gap-2.5 z-10 relative">
-<div class="flex justify-between items-center mb-1">
-<div class="text-[9px] font-bold text-on-surface uppercase tracking-wider flex items-center gap-1">
-<span class="material-symbols-outlined text-[12px] text-primary">stadium</span> Court Readiness
-                            </div>
-<div class="bg-primary/10 text-primary text-[7px] px-1.5 py-0.5 rounded font-bold border border-primary/20">3 TASKS</div>
-</div>
-<div class="flex items-center justify-between bg-error-container/30 p-1.5 rounded border border-error/20">
-<div class="flex items-center gap-2">
-<div class="w-3.5 h-3.5 rounded-sm bg-error-container border border-error/40 flex items-center justify-center shadow-sm"><span class="text-[8px] text-error font-bold">!</span></div>
-<span class="text-[10px] text-on-surface font-medium">No-show check: Pitch 2</span>
-</div>
-</div>
-<div class="flex items-center justify-between bg-[#10B981]/5 p-1.5 rounded border border-[#10B981]/20">
-<div class="flex items-center gap-2">
-<div class="w-3.5 h-3.5 rounded-sm bg-[#10B981]/20 border border-[#10B981]/50 flex items-center justify-center shadow-sm"><span class="text-[8px] text-[#10B981] font-bold">✓</span></div>
-<span class="text-[10px] text-on-surface-variant">Field setup: Nets</span>
-</div>
-</div>
-<div class="flex items-center justify-between p-1.5 rounded border border-outline-variant/20">
-<div class="flex items-center gap-2">
-<div class="w-3.5 h-3.5 rounded-sm bg-surface border border-outline-variant/50 shadow-inner"></div>
-<span class="text-[10px] text-on-surface-variant">Staff readiness brief</span>
-</div>
-</div>
-</div>
-</div>
-<div class="relative z-10">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline-md text-on-surface text-xl">Operations Agent</h3>
-<span class="bg-surface-variant text-on-surface-variant text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-outline-variant/30 ticket-chip">Daily venue ops</span>
-</div>
-<p class="font-body-main text-sm text-on-surface-variant">Generates daily staff checklists based on the day's specific bookings and events.</p>
-</div>
-</div>
-<!-- Growth Agent -->
-<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl flex flex-col gap-6 group relative overflow-hidden">
-<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-container/5 rounded-full blur-xl group-hover:bg-primary-container/10 transition-colors"></div>
-<div class="h-48 bg-surface-container rounded-xl border border-outline-variant/30 flex flex-col p-4 relative ai-glow">
-<div class="flex justify-between items-center mb-2 z-10">
-<span class="text-[10px] font-label-caps text-outline uppercase tracking-wider bg-surface/80 px-2 py-1 rounded backdrop-blur shadow-sm">Demand insight</span>
-<div class="flex items-center gap-1 bg-primary-container/20 px-2 py-1 rounded-full border border-primary-container/30 backdrop-blur shadow-sm">
-<span class="w-1.5 h-1.5 rounded-full bg-primary-container pulse-dot"></span>
-<span class="text-[8px] font-bold text-primary-container uppercase tracking-wider">Live</span>
-</div>
-</div>
-<!-- Stadium Seating Heatmap Overlay -->
-<div class="w-full bg-surface-container-lowest rounded-lg shadow-md border border-outline-variant/20 p-3 flex-1 relative overflow-hidden flex flex-col justify-between z-10">
-<div class="flex justify-between items-start z-20 relative">
-<div class="bg-surface-variant text-on-surface-variant text-[9px] px-2 py-1 rounded border border-outline-variant/30 shadow-sm font-medium">Court B underused</div>
-<div class="text-[11px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">+15% Demand</div>
-</div>
-<!-- Heatmap Graphic -->
-<div class="absolute inset-x-0 bottom-6 h-16 flex items-end justify-center z-0 opacity-40">
-<div class="w-3/4 h-full border-[12px] border-t-0 border-[#10B981] stadium-arc flex items-end justify-center pb-2">
-<div class="w-3/4 h-3/4 border-[10px] border-t-0 border-[#F59E0B] stadium-arc flex items-end justify-center pb-2">
-<div class="w-3/4 h-3/4 border-[8px] border-t-0 border-[#EF4444] stadium-arc"></div>
-</div>
-</div>
-</div>
-<!-- Revenue Chart Area -->
-<svg class="absolute inset-x-0 bottom-2 w-full h-12 z-10 opacity-70" preserveaspectratio="none" viewbox="0 0 100 40">
-<path d="M0,35 L20,35 L40,25 L60,25 L80,10 L100,10" fill="none" stroke="#6750a4" stroke-width="2"></path>
-<path d="M0,40 L0,35 L20,35 L40,25 L60,25 L80,10 L100,10 L100,40 Z" fill="rgba(103,80,164,0.1)"></path>
-</svg>
-<div class="bg-primary text-on-primary text-[9px] px-2.5 py-1.5 rounded self-start z-20 shadow-lg font-bold border border-white/20 mt-auto promo-alert">Raise prime-time rate 5%</div>
-</div>
-</div>
-<div class="relative z-10">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline-md text-on-surface text-xl">Growth Agent</h3>
-<span class="bg-primary-container text-on-primary-container text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-primary-container/50 ticket-chip">Revenue optimization</span>
-</div>
-<p class="font-body-main text-sm text-on-surface-variant">Analyzes trends to suggest pricing updates and identifies new revenue opportunities.</p>
-</div>
-</div>
-<!-- Programming Agent -->
-<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl flex flex-col gap-6 group relative overflow-hidden">
-<div class="absolute -right-4 -top-4 w-24 h-24 bg-[#F43F5E]/5 rounded-full blur-xl group-hover:bg-[#F43F5E]/10 transition-colors"></div>
-<div class="h-48 bg-surface-container rounded-xl border border-outline-variant/30 flex flex-col p-4 relative ai-glow">
-<div class="flex justify-between items-center mb-2 z-10">
-<span class="text-[10px] font-label-caps text-outline uppercase tracking-wider bg-surface/80 px-2 py-1 rounded backdrop-blur shadow-sm">Calendar planner</span>
-<div class="flex items-center gap-1 bg-[#F43F5E]/10 px-2 py-1 rounded-full border border-[#F43F5E]/20 backdrop-blur shadow-sm">
-<span class="w-1.5 h-1.5 rounded-full bg-[#F43F5E] pulse-dot"></span>
-<span class="text-[8px] font-bold text-[#F43F5E] uppercase tracking-wider">Synced</span>
-</div>
-</div>
-<!-- Tournament Bracket + Calendar -->
-<div class="w-full bg-surface-container-lowest rounded-lg shadow-md border border-outline-variant/20 p-2 flex-1 flex flex-col gap-1.5 z-10 relative">
-<div class="flex justify-between text-[8px] text-outline px-2 font-bold uppercase tracking-wider border-b border-outline-variant/20 pb-1"><span>MON</span><span>TUE</span><span>WED</span></div>
-<div class="flex-1 grid grid-cols-3 gap-1.5 px-1 relative">
-<!-- Bracket lines in background -->
-<svg class="absolute inset-0 w-full h-full z-0 opacity-20 pointer-events-none" preserveaspectratio="none" viewbox="0 0 100 100">
-<path d="M15,20 L30,20 L30,50 L15,50 M30,35 L50,35 M50,35 L50,80 L80,80" fill="none" stroke="#6750a4" stroke-width="2"></path>
-</svg>
-<div class="bg-surface border border-outline-variant/30 rounded p-1 flex flex-col gap-1 z-10 shadow-sm relative">
-<div class="h-5 bg-primary/15 rounded border border-primary/30 w-full flex items-center justify-center gap-1"><span class="material-symbols-outlined text-[8px] text-primary">sports_soccer</span><span class="text-[6px] text-primary font-bold uppercase">League</span></div>
-<div class="w-2 h-0.5 bg-outline-variant/40 absolute -right-1 top-1/2"></div>
-</div>
-<div class="bg-surface border border-outline-variant/30 rounded p-1 flex flex-col gap-1 z-10 shadow-sm relative justify-center">
-<div class="w-2 h-0.5 bg-outline-variant/40 absolute -left-1 top-1/2"></div>
-<div class="h-8 bg-tertiary-container/20 rounded border border-tertiary-container/40 w-full flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[10px] text-tertiary-container">emoji_events</span><span class="text-[6px] text-tertiary-container font-bold uppercase text-center leading-none">Tourney<br/>Final</span></div>
-</div>
-<div class="bg-surface border border-outline-variant/30 rounded p-1 flex flex-col gap-1 z-10 shadow-sm justify-end">
-<div class="h-5 bg-primary/15 rounded border border-primary/30 w-full"></div>
-<div class="h-5 bg-error-container/40 rounded border border-error/30 w-full flex items-center justify-center gap-1"><span class="material-symbols-outlined text-[8px] text-error">music_note</span><span class="text-[6px] text-error font-bold uppercase">Concert</span></div>
-</div>
-</div>
-</div>
-</div>
-<div class="relative z-10">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline-md text-on-surface text-xl">Programming Agent</h3>
-<span class="bg-error-container text-on-error-container text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-error/30 ticket-chip">Event planning</span>
-</div>
-<p class="font-body-main text-sm text-on-surface-variant">Automates tournament bracketing, league scheduling, and recurring events.</p>
-</div>
-</div>
-<!-- Finance Agent -->
-<div class="bg-surface-container-lowest rounded-2xl border-2 border-primary/40 shadow-lg p-6 hover:-translate-y-1 transition-all duration-300 flex flex-col gap-6 group relative overflow-hidden">
-<div class="absolute -right-4 -top-4 w-24 h-24 bg-[#10B981]/5 rounded-full blur-xl group-hover:bg-[#10B981]/10 transition-colors"></div>
-<div class="h-48 bg-surface rounded-xl border border-outline-variant/30 flex flex-col p-4 relative ai-glow shadow-inner">
-<div class="flex justify-between items-center mb-3 z-10">
-<span class="text-[10px] font-label-caps text-outline uppercase tracking-wider bg-surface-container-lowest/80 px-2 py-1 rounded backdrop-blur shadow-sm">Live P&amp;L brief</span>
-<div class="flex items-center gap-1 bg-[#10B981]/15 px-2 py-1 rounded-full border border-[#10B981]/40 backdrop-blur shadow-sm">
-<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] pulse-dot"></span>
-<span class="text-[8px] font-bold text-[#10B981] uppercase tracking-wider">Margin status</span>
-</div>
-</div>
-<!-- Detailed P&L Brief -->
-<div class="w-full flex-1 flex flex-col justify-between z-10 relative bg-surface-container-lowest rounded-lg p-3 shadow-md border border-outline-variant/20">
-<div class="flex justify-between items-end border-b border-outline-variant/20 pb-2 mb-2">
-<div class="flex flex-col">
-<span class="text-[9px] text-outline font-label-caps uppercase tracking-wider mb-0.5">Revenue Counter</span>
-<span class="text-2xl font-display-lg font-bold text-on-surface leading-none">$4,250</span>
-</div>
-<div class="bg-error-container/40 px-2.5 py-1.5 rounded border border-error/20 flex flex-col items-end justify-center shadow-sm">
-<span class="text-[8px] text-on-surface font-medium uppercase tracking-wide">Pending Payments</span>
-<span class="text-xs font-bold text-error">$340</span>
-</div>
-</div>
-<!-- Revenue Chart -->
-<div class="flex items-end gap-1.5 h-10 mt-auto pt-1 relative">
-<div class="absolute top-0 w-full border-t border-dashed border-outline-variant/40 flex justify-end">
-<span class="text-[6px] text-outline-variant -mt-2 bg-surface-container-lowest px-1">Target</span>
-</div>
-<div class="w-full bg-outline-variant/20 rounded-t h-[30%] border border-outline-variant/30 border-b-0"></div>
-<div class="w-full bg-outline-variant/30 rounded-t h-[45%] border border-outline-variant/40 border-b-0"></div>
-<div class="w-full bg-primary/30 rounded-t h-[60%] border border-primary/40 border-b-0"></div>
-<div class="w-full bg-primary/60 rounded-t h-[80%] border border-primary/70 border-b-0"></div>
-<div class="w-full bg-[#10B981] rounded-t h-[100%] shadow-[0_0_10px_rgba(16,185,129,0.5)] border border-[#10B981] border-b-0 relative">
-<div class="absolute -top-1.5 -left-1 w-2 h-2 rounded-full bg-white border-2 border-[#10B981]"></div>
-</div>
-</div>
-</div>
-</div>
-<div class="relative z-10">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline-md text-on-surface text-xl">Finance Agent</h3>
-<span class="bg-secondary-container text-on-secondary-container text-[10px] font-label-caps px-2.5 py-1 rounded uppercase shadow-sm border border-secondary-container/50 ticket-chip">Live P&amp;L</span>
-</div>
-<p class="font-body-main text-sm text-on-surface-variant">Tracks real-time profitability, chases late invoices, and reconciles payouts.</p>
-</div>
-</div>
-</div>
-<div class="mt-12 text-center">
-<p class="text-xs text-outline font-body-main">Reduced motion: static imagery and network lines; no pulse; hover uses color only.</p>
-</div>
-</div>
-</section>
+<!-- Footer -->
+<footer class="w-full py-section bg-surface dark:bg-surface-dim border-t border-border">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-md">
+<div class="col-span-2 flex flex-col gap-md">
+<div class="text-h4 font-h4 font-bold text-primary">Wiksta</div>
+<p class="text-on-surface-muted text-body-sm max-w-xs">Building the intelligent backbone for the hospitality and events industry.</p>
+<div class="flex gap-md mt-sm">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">public</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">hub</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">diversity_3</span>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<p class="font-label-lg text-label-lg text-on-surface mb-xs">Product</p>
+<a class="text-on-surface-muted hover:text-primary hover:underline transition-colors text-body-sm" href="#">Features</a>
+<a class="text-on-surface-muted hover:text-primary hover:underline transition-colors text-body-sm" href="#">AI Agents</a>
+<a class="text-on-surface-muted hover:text-primary hover:underline transition-colors text-body-sm" href="#">Pricing</a>
+</div>
+<div class="flex flex-col gap-sm">
+<p class="font-label-lg text-label-lg text-on-surface mb-xs">Company</p>
+<a class="text-on-surface-muted hover:text-primary hover:underline transition-colors text-body-sm" href="#">About Us</a>
+<a class="text-on-surface-muted hover:text-primary hover:underline transition-colors text-body-sm" href="#">Careers</a>
+<a class="text-on-surface-muted hover:text-primary hover:underline transition-colors text-body-sm" href="#">Case Studies</a>
+</div>
+<div class="flex flex-col gap-sm">
+<p class="font-label-lg text-label-lg text-on-surface mb-xs">Legal</p>
+<a class="text-on-surface-muted hover:text-primary hover:underline transition-colors text-body-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-muted hover:text-primary hover:underline transition-colors text-body-sm" href="#">Terms of Service</a>
+</div>
+<div class="col-span-full mt-2xl pt-lg border-t border-border flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="text-on-surface-muted text-body-sm">© 2024 Wiksta Technologies Inc. All rights reserved.</p>
+<div class="flex gap-lg">
+<a class="text-on-surface-muted text-body-sm hover:text-primary" href="#">Twitter</a>
+<a class="text-on-surface-muted text-body-sm hover:text-primary" href="#">LinkedIn</a>
+<a class="text-on-surface-muted text-body-sm hover:text-primary" href="#">Instagram</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll reveal or interactive elements could go here
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
 </body></html>
